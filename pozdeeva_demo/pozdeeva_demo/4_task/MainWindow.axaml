@@ -1,0 +1,81 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        x:Class="pozdeeva_demo.MainWindow"
+        Width="380" Height="440"
+        CanResize="False"
+        Title="Авторизация">
+
+    <DockPanel>
+
+        <Border DockPanel.Dock="Top"
+                Background="#2C3E50"
+                Padding="0 14">
+            <TextBlock Text="ВХОД В СИСТЕМУ"
+                       Foreground="White"
+                       FontSize="15"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+        <StackPanel Margin="32 18 32 0" Spacing="4">
+
+            <TextBlock Text="Логин"
+                       FontSize="12"
+                       Foreground="#555555"/>
+            <TextBox Name="loginField"/>
+
+            <TextBlock Text="Пароль"
+                       FontSize="12"
+                       Foreground="#555555"
+                       Margin="0 8 0 0"/>
+            <TextBox Name="passField"
+                     PasswordChar="•"/>
+
+            <Border Margin="0 12 0 0"
+                    BorderBrush="#CCCCCC"
+                    BorderThickness="1"
+                    CornerRadius="4"
+                    Padding="10 8">
+                <StackPanel Spacing="7">
+                    <TextBlock Text="Расставьте цифры по порядку:  1  2  3  4"
+                               FontSize="12"
+                               Foreground="#666666"/>
+                    <Grid ColumnDefinitions="* * * *">
+                        <Button Name="Tile1" Grid.Column="0" Height="40"
+                                Click="PuzzleClick" Margin="2"/>
+                        <Button Name="Tile2" Grid.Column="1" Height="40"
+                                Click="PuzzleClick" Margin="2"/>
+                        <Button Name="Tile3" Grid.Column="2" Height="40"
+                                Click="PuzzleClick" Margin="2"/>
+                        <Button Name="Tile4" Grid.Column="3" Height="40"
+                                Click="PuzzleClick" Margin="2"/>
+                    </Grid>
+                    <Button Content="Обновить"
+                            Click="Button_ResetCaptcha"
+                            HorizontalAlignment="Right"
+                            Padding="10 3"
+                            FontSize="12"/>
+                </StackPanel>
+            </Border>
+
+            <Button Content="Войти"
+                    Click="Button_OnClick"
+                    Margin="0 14 0 0"
+                    HorizontalAlignment="Stretch"
+                    Padding="0 9"/>
+
+            <TextBlock Name="statusText"
+                       IsVisible="False"
+                       TextWrapping="Wrap"
+                       HorizontalAlignment="Center"
+                       Margin="0 6 0 0"
+                       FontSize="12"/>
+
+        </StackPanel>
+
+    </DockPanel>
+
+</Window>

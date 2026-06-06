@@ -1,0 +1,106 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="pozdeeva_demo.AdminWindow"
+        Width="430" Height="360"
+        CanResize="False"
+        Title="Панель администратора">
+
+    <DockPanel>
+
+        <Border DockPanel.Dock="Top"
+                Background="#2C3E50"
+                Padding="0 12">
+            <TextBlock Text="ПАНЕЛЬ АДМИНИСТРАТОРА"
+                       Foreground="White"
+                       FontSize="14"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"/>
+        </Border>
+
+        <TabControl Margin="10 8">
+
+            <TabItem Header="Добавить">
+                <StackPanel Margin="16 10" Spacing="5">
+                    <TextBlock Text="Логин"
+                               FontSize="12"
+                               Foreground="#555555"/>
+                    <TextBox Name="newUserLogin"/>
+
+                    <TextBlock Text="Пароль"
+                               FontSize="12"
+                               Foreground="#555555"
+                               Margin="0 6 0 0"/>
+                    <TextBox Name="newUserPass"
+                             PasswordChar="•"/>
+
+                    <Button Content="Добавить"
+                            Click="ButtonClickAdd"
+                            HorizontalAlignment="Stretch"
+                            Margin="0 10 0 0"
+                            Padding="0 7"/>
+
+                    <TextBlock Name="addStatus"
+                               IsVisible="False"
+                               TextWrapping="Wrap"
+                               FontSize="12"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Изменить">
+                <StackPanel Margin="16 10" Spacing="5">
+                    <TextBlock Text="Текущий логин"
+                               FontSize="12"
+                               Foreground="#555555"/>
+                    <TextBox Name="existLogin"/>
+
+                    <TextBlock Text="Новый логин"
+                               FontSize="12"
+                               Foreground="#555555"
+                               Margin="0 6 0 0"/>
+                    <TextBox Name="changedLogin"/>
+
+                    <TextBlock Text="Новый пароль"
+                               FontSize="12"
+                               Foreground="#555555"
+                               Margin="0 6 0 0"/>
+                    <TextBox Name="changedPass"
+                             PasswordChar="•"/>
+
+                    <Button Content="Сохранить"
+                            Click="ButtonClickEdit"
+                            HorizontalAlignment="Stretch"
+                            Margin="0 10 0 0"
+                            Padding="0 7"/>
+
+                    <TextBlock Name="editStatus"
+                               IsVisible="False"
+                               TextWrapping="Wrap"
+                               FontSize="12"/>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Разблокировать">
+                <StackPanel Margin="16 10" Spacing="5">
+                    <TextBlock Text="Логин пользователя"
+                               FontSize="12"
+                               Foreground="#555555"/>
+                    <TextBox Name="unlockLogin"/>
+
+                    <Button Content="Снять блокировку"
+                            Click="ButtonClickUnlock"
+                            HorizontalAlignment="Stretch"
+                            Margin="0 10 0 0"
+                            Padding="0 7"/>
+
+                    <TextBlock Name="unlockStatus"
+                               IsVisible="False"
+                               TextWrapping="Wrap"
+                               FontSize="12"/>
+                </StackPanel>
+            </TabItem>
+
+        </TabControl>
+
+    </DockPanel>
+
+</Window>
